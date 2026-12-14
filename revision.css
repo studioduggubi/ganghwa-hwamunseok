@@ -118,13 +118,112 @@
 @media(max-width:600px){.farm-steps{grid-template-columns:1fr}}
 
 /* Korean copy and the expanded collections, workshop and project pages. */
-.hero-copy .hero-desc { max-width: 38ch; line-height: 1.65; }
-.hero-copy h1 > span { display: block; }
-.hero-copy h1 > span:first-child { font-size: .68em; }
-.hero-copy h1 > span:last-child { font-size: .87em; }
-.hero-heritage span { max-width: 12ch; text-align: right; }
-.opening-actions { gap: .45rem; flex-wrap: wrap; }
-.opening-actions a { border: 1px solid currentColor; padding: .4rem .55rem; }
+/* Keep the hero copy in one flow so long Korean copy cannot overlay the actions. */
+.opening-stage { min-height: 520px; }
+.opening .hero-copy {
+  top: 0;
+  bottom: 0;
+  right: var(--pad);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-block: clamp(90px, 13svh, 145px) clamp(72px, 11svh, 116px);
+  pointer-events: none;
+}
+.opening .hero-copy .eyebrow {
+  margin: 0 0 clamp(14px, 2.8svh, 30px);
+  font-size: clamp(.625rem, 1.05vw, .75rem);
+  line-height: 1.6;
+}
+.opening .hero-copy h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, min(8vw, 12svh), 7.5rem);
+  line-height: 1.18;
+  letter-spacing: -.065em;
+}
+.opening .hero-copy h1 > span { display: block; white-space: nowrap; }
+.opening .hero-copy h1 > span:first-child { font-size: .76em; line-height: 1.25; }
+.opening .hero-copy h1 > span:last-child {
+  font-size: 1em;
+  margin: .18em 0 0 clamp(0px, calc((100vw - 350px) * .092), 6rem);
+}
+.opening .hero-copy .hero-desc {
+  position: static;
+  max-width: min(45ch, 100%);
+  margin: clamp(.8rem, 2.4svh, 1.65rem) 0 0;
+  font-size: clamp(.8rem, 1.25vw, .98rem);
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.opening .opening-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-top: clamp(.8rem, 2svh, 1.25rem);
+  max-width: 100%;
+  pointer-events: auto;
+}
+.opening .opening-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .5rem .8rem;
+  border: 1px solid #fff8;
+  background: #222029bd;
+  font-size: clamp(.74rem, 1.15vw, .88rem);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.opening .opening-actions a:hover { background: #222029e8; }
+.opening .hero-heritage {
+  position: absolute;
+  right: 0;
+  bottom: clamp(65px, 13svh, 150px);
+  margin: 0;
+  color: var(--gold-light);
+  font: 400 clamp(.85rem, 2vw, 1.9rem)/1.2 var(--display);
+  letter-spacing: .055em;
+  white-space: nowrap;
+}
+.opening .hero-shade, .opening .weave-ready .hero-shade {
+  background: linear-gradient(90deg, #211a13bd 0%, #211a1384 54%, #211a133b 100%),
+              linear-gradient(0deg, #211a139c, transparent 36%);
+}
+.hero-bottom a, .hero-bottom button { min-height: 44px; }
+.review-links a[href$="/11816025/ticket"] {
+  padding: .45rem .8rem;
+  min-height: 44px;
+  background: #e5f1e6;
+  color: #195d36;
+}
+@media (max-width: 900px) {
+  .opening .hero-heritage {
+    position: static;
+    margin-top: .95rem;
+    font: 400 .7rem/1.35 var(--display);
+    letter-spacing: .1em;
+  }
+}
+@media (max-width: 460px) {
+  .opening .opening-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opening .opening-actions a { justify-content: center; padding-inline: .55rem; }
+  .opening .hero-copy .hero-desc { max-width: 38ch; }
+}
+@media (max-height: 540px) {
+  .opening { height: auto; }
+  .opening-stage { position: relative; height: auto; }
+  .opening .hero-copy {
+    position: relative;
+    inset: auto;
+    margin-inline: var(--pad);
+    min-height: 520px;
+    padding-block: 96px 70px;
+  }
+  .opening .hero-copy h1 { font-size: clamp(1.6rem, 6.5vw, 4.2rem); }
+  .opening .hero-copy, .opening .hero-bottom { opacity: 1; transform: none; }
+}
 .review-editorial h2 { max-width: 27ch; }
 .review-editorial > p:not(.eyebrow) { max-width: 70ch; }
 .collection-v2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: clamp(1.4rem, 5vw, 5rem); align-items: end; }
@@ -159,10 +258,84 @@
 .managed-detail img { max-height: 36rem; width: 100%; object-fit: contain; }
 .managed-detail p { margin-block: 1rem; }
 @media (max-width: 760px) {
-  .hero-copy h1 > span:last-child { font-size: .7em; }
-  .hero-copy .hero-desc { font-size: .85rem; }
-  .opening-actions { width: min(100%, 32rem); }
-  .opening-actions a { font-size: .75rem; }
   .collection-v2 { grid-template-columns: 1fr; }
   .revision-menu.full-menu { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+/* Long Korean headings wrap at words without pushing their adjacent artwork out. */
+main h1, main h2, main h3, main h4 {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.visit-heading h2 {
+  min-width: 0;
+  flex: 1 1 auto;
+  white-space: normal;
+  text-wrap: balance;
+}
+.archive-feature-title {
+  right: 4%;
+  max-width: 92%;
+  font-size: clamp(3rem, 10vw, 10rem);
+}
+@media (max-width: 760px) {
+  .visit-heading { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .visit-heading h2 { font-size: clamp(1.8rem, 6.6vw, 2.8rem); }
+  .visit-heading .visit-en {
+    justify-self: end;
+    font-size: clamp(1.8rem, 6vw, 2.8rem);
+    text-align: right;
+  }
+  .archive-feature-title { font-size: clamp(2.6rem, 12vw, 5.5rem); }
+}
+
+/* Keep the long introduction headings and their images together at the first fold. */
+main h1 { text-wrap: balance; }
+[data-page="collection"] .collection-v2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: center;
+  padding-bottom: clamp(2rem, 6vw, 5rem);
+}
+[data-page="collection"] .collection-v2 h1 {
+  font-size: clamp(2.25rem, 5.1vw, 5.75rem);
+}
+.collection-v2 > figure { padding-top: 0; }
+.collection-v2 > figure > img { height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+.gugak-opening { gap: clamp(1.5rem, 5vw, 5rem); align-items: center; padding-bottom: clamp(2rem, 6vw, 5rem); }
+.gugak-opening .gugak-intro h1 {
+  font-size: clamp(1.65rem, 4vw, 4.55rem);
+  line-height: 1.28;
+  margin: 1rem 0;
+}
+.gugak-intro h1 span { display: block; }
+.gugak-intro h1 span + span { margin-top: .18em; }
+.gugak-opening > figure { margin: 0; padding: 0; }
+.gugak-opening > figure > .revision-photo {
+  width: 100%;
+  height: auto;
+  max-height: 60vh;
+  margin: 0;
+  object-fit: contain;
+  background: #e8e2d5;
+}
+.story-opening-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.4rem clamp(2rem, 4vw, 4rem); }
+.story-opening-grid .story-lead { grid-column: 1; grid-row: 1; }
+.story-opening-grid > figure { grid-column: 2; grid-row: 1 / 3; margin: 0; }
+.story-opening-grid .story-year {
+  position: static;
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  font-size: clamp(2rem, 6vw, 6rem);
+  line-height: .98;
+}
+@media (max-width: 760px) {
+  [data-page="collection"] .collection-v2, .gugak-opening, .story-opening-grid { grid-template-columns: minmax(0, 1fr); }
+  .collection-v2 > figure { margin-inline: 0; }
+  .gugak-opening > figure > .revision-photo { max-height: none; aspect-ratio: auto; }
+  .story-opening-grid > figure { grid-column: 1; grid-row: 2; margin-left: 8%; }
+  .story-opening-grid .story-year { grid-column: 1; grid-row: 3; justify-self: end; font-size: 2.2rem; }
+  .story-opening-grid .story-year br { display: none; }
 }
