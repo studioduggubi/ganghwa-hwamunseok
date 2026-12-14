@@ -97,7 +97,7 @@
   const process=$('.process-section');
   if(process){
     const rows=$$('.process-row',process),rail=make('nav','process-rail');rail.setAttribute('aria-label','제작 과정 탐색');
-    ['왕골 재배','재료 가공','손으로 짜기'].forEach((label,i)=>{
+    ['왕골 재배','재료 가공','디자인','손으로 짜기','완성'].slice(0,rows.length).forEach((label,i)=>{
       const a=make('a');a.href='#making-'+(i+1);rows[i].id='making-'+(i+1);
       a.append(make('span','',String(i+1).padStart(2,'0')),make('span','',label));rail.append(a);
     });
@@ -211,14 +211,14 @@
 
   // Archive: deliberate browsing by period, then a real project page.
   const archiveRows=$$('.archive-row');
-  const filters=$$('[data-period]');
+  const filters=$$('.archive-filters [data-category]');
   if(filters.length){
     filters.forEach(button=>on(button,'click',()=>{
       filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
       let count=0;
       archiveRows.forEach(row=>{
-        const y=Number(row.dataset.year),range=button.dataset.period;
-        const show=range==='all'||(range==='2026'&&y===2026)||(range==='2020'&&y>=2020&&y<=2023)||(range==='2018'&&y>=2018&&y<=2019);
+        const category=button.dataset.category;
+        const show=category==='all'||row.dataset.category===category;
         row.hidden=!show;
         if(show){count++;animate(row,[{opacity:.3,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],{duration:400,delay:Math.min(count*35,180)});}
       });
