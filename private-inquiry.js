@@ -9,7 +9,7 @@
   const stepReview = document.querySelector('#step-review');
   const product = form.elements.namedItem('product');
   const purpose = form.elements.namedItem('purpose');
-  const topics = { collaboration: '전시·협업', gugak: '국악 공연·연주', workshop: '기업·단체 워크숍', bespoke: '맞춤 제작' };
+  const topics = { collaboration: '전시·디자인 협업', gugak: '국악 공연 및 연주', workshop: '기업·단체 워크숍', bespoke: '맞춤 제작' };
   const requestedProduct = (params.get('product') || '').toUpperCase();
   const requestedPurpose = topics[params.get('purpose')];
   if ([...product.options].some(option => option.value === requestedProduct)) product.value = requestedProduct;
@@ -19,13 +19,14 @@
     const active = purpose.value === topics.gugak || product.value === 'GUGAK';
     gugak.hidden = !active;
     gugak.disabled = !active;
+    document.querySelector('#space-photo-note').hidden = purpose.value !== '건축·인테리어';
   }
   form.addEventListener('change', updateGugak);
   updateGugak();
   if (product.value) document.querySelector('#product-note').textContent = '보고 계시던 제품을 선택해 두었습니다. 변경하셔도 됩니다.';
 
   const fields = [['name','이름·단체'],['contact','회신 연락처'],['product','제품'],['purpose','사용 목적'],['space','공간·사용 방식'],['size','희망 규격'],['quantity','수량'],['timing','희망 일정'],
-                  ['performers','연주 인원'],['stage_size','무대 전체 크기'],
+                  ['performance_name','공연명'],['performers','연주 인원'],['stage_size','무대 전체 크기'],
                   ['performance_date','공연 날짜'],['load_in_date','반입 희망일'],['message','추가 문의']];
   form.addEventListener('submit', event => {
     event.preventDefault();

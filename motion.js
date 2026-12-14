@@ -93,16 +93,11 @@
   const queueScroll=()=>{if(!scrollQueued){scrollQueued=true;requestAnimationFrame(measureScroll);}};
   on(window,'scroll',queueScroll,{passive:true});on(window,'resize',queueScroll,{passive:true});
 
-  // Brand: a quiet chapter rail follows the three material-making stages.
   const process=$('.process-section');
   if(process){
-    const rows=$$('.process-row',process),rail=make('nav','process-rail');rail.setAttribute('aria-label','제작 과정 탐색');
-    ['왕골 재배','재료 가공','디자인','손으로 짜기','완성'].slice(0,rows.length).forEach((label,i)=>{
-      const a=make('a');a.href='#making-'+(i+1);rows[i].id='making-'+(i+1);
-      a.append(make('span','',String(i+1).padStart(2,'0')),make('span','',label));rail.append(a);
-    });
-    $('.section-heading',process).after(rail);
-    trackedSections.push({items:rows,links:[...rail.children]});
+    const rows=$$('.revision-process',process);
+    const links=$$('.review-links a',process).filter(link=>rows.some(row=>link.hash==='#'+row.id));
+    if(rows.length)trackedSections.push({items:rows,links});
   }
   const timeline=$$('.timeline li');
   if(timeline.length)trackedSections.push({items:timeline});
@@ -210,13 +205,13 @@
   }
 
   // Archive: deliberate browsing by period, then a real project page.
-  const archiveRows=$$('.archive-row');
+  const archiveRows=()=>$$('.archive-row');
   const filters=$$('.archive-filters [data-category]');
   if(filters.length){
     filters.forEach(button=>on(button,'click',()=>{
       filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
       let count=0;
-      archiveRows.forEach(row=>{
+      archiveRows().forEach(row=>{
         const category=button.dataset.category;
         const show=category==='all'||row.dataset.category===category;
         row.hidden=!show;

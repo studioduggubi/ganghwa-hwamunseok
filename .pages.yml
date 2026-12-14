@@ -1,0 +1,151 @@
+media:
+  - name: site_images
+    label: 홈페이지 사진
+    input: assets
+    output: /assets
+    categories: [image]
+content:
+  - name: products
+    label: 작품과 제품
+    type: file
+    path: cms/products.json
+    list: true
+    operations: {delete: false}
+    fields:
+      - name: id
+        label: 관리 코드 (영문 소문자·숫자·하이픈)
+        description: 기존 상세 주소를 유지하려면 등록한 뒤에는 이 코드를 그대로 두세요.
+        type: string
+        required: true
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: summary
+        label: 목록 소개
+        type: text
+        required: true
+      - name: body
+        label: 상세 소개
+        type: text
+        required: true
+      - name: image
+        label: 대표 사진
+        type: image
+        options:
+          media: site_images
+      - name: image_alt
+        label: 사진 설명
+        type: string
+      - name: action_url
+        label: 구매 또는 문의 링크 (https)
+        type: string
+      - name: category
+        label: 제품군
+        type: select
+        options:
+          values:
+            - {value: works, label: 화문석}
+            - {value: jari, label: 자리 시리즈}
+            - {value: kits, label: DIY KIT}
+        required: true
+      - name: size
+        label: 규격
+        type: string
+      - name: material
+        label: 소재
+        type: string
+      - name: status
+        label: 구매 안내
+        type: select
+        options:
+          values:
+            - {value: 제작 문의, label: 제작 문의}
+            - {value: 구매 가능, label: 구매 가능}
+  - name: projects
+    label: 전시와 협업
+    type: file
+    path: cms/projects.json
+    list: true
+    operations: {delete: false}
+    fields:
+      - name: id
+        label: 관리 코드 (영문 소문자·숫자·하이픈)
+        description: 기존 상세 주소를 유지하려면 등록한 뒤에는 이 코드를 그대로 두세요.
+        type: string
+        required: true
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: summary
+        label: 목록 소개
+        type: text
+        required: true
+      - name: body
+        label: 상세 소개
+        type: text
+        required: true
+      - name: image
+        label: 대표 사진
+        type: image
+        options:
+          media: site_images
+      - name: image_alt
+        label: 사진 설명
+        type: string
+      - name: action_url
+        label: 구매 또는 문의 링크 (https)
+        type: string
+      - name: category
+        label: 분야
+        type: select
+        options:
+          values:
+            - {value: exhibition, label: 전시}
+            - {value: design, label: 디자인 협업}
+            - {value: space, label: 공간 프로젝트}
+            - {value: research, label: 연구개발}
+            - {value: media, label: 미디어·수상}
+        required: true
+      - name: year
+        label: 연도
+        type: string
+  - name: experiences
+    label: 체험 프로그램
+    type: file
+    path: cms/experiences.json
+    list: true
+    operations: {delete: false}
+    fields:
+      - name: id
+        label: 관리 코드 (영문 소문자·숫자·하이픈)
+        description: 기존 상세 주소를 유지하려면 등록한 뒤에는 이 코드를 그대로 두세요.
+        type: string
+        required: true
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: summary
+        label: 목록 소개
+        type: text
+        required: true
+      - name: body
+        label: 상세 소개
+        type: text
+        required: true
+      - name: image
+        label: 대표 사진
+        type: image
+        options:
+          media: site_images
+      - name: image_alt
+        label: 사진 설명
+        type: string
+      - name: action_url
+        label: 구매 또는 문의 링크 (https)
+        type: string
+      - name: details
+        label: 대상과 소요 시간
+        type: string
