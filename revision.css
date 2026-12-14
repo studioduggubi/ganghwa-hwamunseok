@@ -374,3 +374,11 @@ main h1 { text-wrap: balance; }
   .story-opening-grid .story-year { grid-column: 1; grid-row: 3; justify-self: end; font-size: 2.2rem; }
   .story-opening-grid .story-year br { display: none; }
 }
+
+.gugak-deliveries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .5rem 2rem;
+}
+.gugak-deliveries .revision-list { margin-block: .7rem; }
+.detail-english { margin: .35rem 0 0; color: var(--muted); }
