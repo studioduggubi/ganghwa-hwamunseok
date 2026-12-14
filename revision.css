@@ -1,8 +1,6 @@
 .review-links,.collection-shortcuts{display:flex;gap:.8rem 1.3rem;flex-wrap:wrap;align-items:center}
 .review-links .line-link{width:fit-content}
 .review-links .detail-cta{width:fit-content}
-.opening-actions{display:flex;gap:.45rem .75rem;flex-wrap:wrap;margin-top:1rem}
-.opening-actions a{color:inherit;padding:.5rem .75rem;border:1px solid currentColor;background:#202432b8;font-size:.9rem}
 .collection-shortcuts{margin:.5rem 0 1.5rem}
 .collection-shortcuts a{padding:.4rem 0;border-bottom:1px solid var(--gold,#ac9c6d)}
 .collection-overview{padding-block:clamp(2.5rem,7vw,6.5rem)}
@@ -29,7 +27,6 @@
   .collection-grid{gap:1.5rem .85rem}
   .review-gallery{grid-template-columns:1fr}
   .gugak-opening .revision-photo{border-width:4pt}
-  .opening-actions a{font-size:.78rem;padding:.4rem .5rem}
 }
 @media(max-width:355px){.collection-grid{grid-template-columns:1fr}}
 .review-gallery img[src$="gugak2.webp"]{object-fit:contain;background:#292625}
@@ -159,24 +156,53 @@
 }
 .opening .opening-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: .45rem;
-  margin-top: clamp(.8rem, 2svh, 1.25rem);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .1rem;
+  margin-top: clamp(1rem, 2.5svh, 1.55rem);
   max-width: 100%;
   pointer-events: auto;
 }
-.opening .opening-actions a {
+.opening-actions-primary, .opening-actions-secondary {
+  display: flex;
+  align-items: center;
+}
+.opening-actions-primary { gap: .6rem; }
+.opening-action {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: .5rem .8rem;
-  border: 1px solid #fff8;
-  background: #222029bd;
-  font-size: clamp(.74rem, 1.15vw, .88rem);
-  line-height: 1.3;
+  justify-content: space-between;
+  gap: .8rem;
+  min-height: 46px;
+  padding: .68rem .95rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-size: clamp(.76rem, 1.15vw, .91rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -.018em;
   white-space: nowrap;
 }
-.opening .opening-actions a:hover { background: #222029e8; }
+.opening-action > span { font-size: .92em; }
+.opening-action-shop { color: #26211b; background: #eee5d1; border-color: #eee5d1; }
+.opening-action-shop:hover { background: #fff7e7; border-color: #fff7e7; }
+.opening-action-booking { color: #faf5e9; background: #222028b5; border-color: #f4e8d183; }
+.opening-action-booking:hover { background: #222028; border-color: #f4e8d1; }
+.opening-actions-secondary { gap: .5rem 1.1rem; }
+.opening-actions-secondary a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 44px;
+  color: #f5ebd9;
+  font-size: clamp(.72rem, 1.08vw, .83rem);
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: .32em;
+  text-decoration-color: #f5ebd97f;
+  white-space: nowrap;
+}
+.opening-actions-secondary a:hover { color: #fff; text-decoration-color: currentColor; }
 .opening .hero-heritage {
   position: absolute;
   right: 0;
@@ -207,8 +233,8 @@
   }
 }
 @media (max-width: 460px) {
-  .opening .opening-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .opening .opening-actions a { justify-content: center; padding-inline: .55rem; }
+  .opening-actions-primary { gap: .45rem; }
+  .opening-action { min-height: 44px; gap: .42rem; padding-inline: .61rem; }
   .opening .hero-copy .hero-desc { max-width: 38ch; }
 }
 @media (max-height: 540px) {
@@ -226,9 +252,6 @@
 }
 .review-editorial h2 { max-width: 27ch; }
 .review-editorial > p:not(.eyebrow) { max-width: 70ch; }
-.collection-v2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: clamp(1.4rem, 5vw, 5rem); align-items: end; }
-.collection-v2 figure { margin: 0; }
-.collection-v2 img { width: 100%; max-height: 36rem; object-fit: contain; }
 .collection-tile > .eyebrow { margin-top: .8rem; }
 .collection-tile p + p { margin-top: .3rem; }
 .editorial-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem; margin: 2rem 0; }
@@ -258,7 +281,6 @@
 .managed-detail img { max-height: 36rem; width: 100%; object-fit: contain; }
 .managed-detail p { margin-block: 1rem; }
 @media (max-width: 760px) {
-  .collection-v2 { grid-template-columns: 1fr; }
   .revision-menu.full-menu { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 
@@ -292,17 +314,31 @@ main h1, main h2, main h3, main h4 {
 /* Keep the long introduction headings and their images together at the first fold. */
 main h1 { text-wrap: balance; }
 [data-page="collection"] .collection-v2 {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
-  gap: clamp(1.5rem, 5vw, 5rem);
-  align-items: center;
-  padding-bottom: clamp(2rem, 6vw, 5rem);
+  display: block;
+  padding-inline: 0;
+  padding-bottom: 0;
 }
-[data-page="collection"] .collection-v2 h1 {
-  font-size: clamp(2.25rem, 5.1vw, 5.75rem);
+.collection-v2 > div {
+  padding-inline: max(var(--pad), calc((100vw - 1520px) / 2));
+  margin-bottom: clamp(1.25rem, 3.8vw, 3rem);
 }
-.collection-v2 > figure { padding-top: 0; }
-.collection-v2 > figure > img { height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+[data-page="collection"] .collection-v2 h1 { font-size: clamp(2.25rem, 5.1vw, 5.75rem); }
+.collection-v2 > figure { width: 100%; margin: 0; padding: 0; overflow: hidden; }
+.collection-v2 > figure > .revision-photo {
+  display: block;
+  width: 100%;
+  height: clamp(18rem, 58vw, 55rem);
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: center 48%;
+  /* The source itself includes a narrow white rim. Crop it within the frame. */
+  transform: scale(1.025);
+}
+@media (max-width: 560px) {
+  .collection-v2 > figure > .revision-photo { height: auto; aspect-ratio: 4 / 3; }
+}
 .gugak-opening { gap: clamp(1.5rem, 5vw, 5rem); align-items: center; padding-bottom: clamp(2rem, 6vw, 5rem); }
 .gugak-opening .gugak-intro h1 {
   font-size: clamp(1.65rem, 4vw, 4.55rem);
@@ -332,8 +368,7 @@ main h1 { text-wrap: balance; }
   line-height: .98;
 }
 @media (max-width: 760px) {
-  [data-page="collection"] .collection-v2, .gugak-opening, .story-opening-grid { grid-template-columns: minmax(0, 1fr); }
-  .collection-v2 > figure { margin-inline: 0; }
+  .gugak-opening, .story-opening-grid { grid-template-columns: minmax(0, 1fr); }
   .gugak-opening > figure > .revision-photo { max-height: none; aspect-ratio: auto; }
   .story-opening-grid > figure { grid-column: 1; grid-row: 2; margin-left: 8%; }
   .story-opening-grid .story-year { grid-column: 1; grid-row: 3; justify-self: end; font-size: 2.2rem; }
