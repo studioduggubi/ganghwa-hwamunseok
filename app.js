@@ -1,11 +1,8 @@
 const data=window.CONTENT;
 const find=id=>data.find(item=>item.id===id);
-const workList=[
-{id:'PR010',name:'봉황 화문석',detail:'assets/PR010-A004.webp'},
-{id:'PR014',name:'4푼 완자 화문석',detail:'assets/PR014-A004.webp'},
-{id:'PR011',name:'4푼 푸른 물결 화문석',detail:'assets/PR011-A004.webp'},
-{id:'PR015',name:'황금빛 올리브 현대 완자',detail:'assets/PR015-A005.webp'}
-];
+const workList = [...document.querySelectorAll('[data-work]')].map(tab => ({
+ id: tab.dataset.product, name: find(tab.dataset.product).title, detail: tab.dataset.zoom
+}));
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');
 const tabs=[...document.querySelectorAll('[data-work]')];
 const workImage=document.querySelector('#work-image'),workPhoto=document.querySelector('#work-photo');
@@ -55,3 +52,20 @@ const handObserver=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.i
 handObserver.observe(hands);
 document.fonts.ready.then(scheduleMotion);updateMotion();
 
+
+fetch(new URL('cms/products.json', document.baseURI), {cache:'no-cache'})
+ .then(response => response.ok ? response.json() : [])
+ .then(records => {
+   if (!Array.isArray(records)) return;
+   workList.forEach(work => {
+     const record = records.find(row => row.id === work.id.toLowerCase());
+     const item = find(work.id);
+     if (!record || !item) return;
+     work.name = record.title || work.name;
+     item.body = record.body || item.body;
+     item.sale_status = record.status || item.sale_status;
+     item.specs.size = record.size || item.specs.size;
+     item.specs.material = record.material || item.specs.material;
+   });
+   updateWork();
+ }).catch(() => {});

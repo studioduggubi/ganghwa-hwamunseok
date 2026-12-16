@@ -382,3 +382,117 @@ main h1 { text-wrap: balance; }
 }
 .gugak-deliveries .revision-list { margin-block: .7rem; }
 .detail-english { margin: .35rem 0 0; color: var(--muted); }
+
+/* December review: selected work remains part of the collection. */
+#collection-overview > #works {margin-top:clamp(3rem,7vw,7rem);padding:0;text-align:left}
+#works .works-heading h3 {font-family:var(--serif,serif);font-size:clamp(2rem,5vw,4.5rem);font-weight:400}
+.project-related {padding-top:0;padding-bottom:2rem}
+.archive-value {display:block;margin-top:.4rem;font-size:.94rem;color:#505344}
+.space-en {display:block;line-height:1.4;font-size:.75rem;letter-spacing:.035em;margin-top:.3rem}
+.space-tabs button .space-en {color:inherit}
+.review-editorial .naver-book {display:inline-flex;align-items:center;gap:.9rem;background:#17643c;color:white;border-radius:.25rem;padding:.9rem 1.4rem;font-size:1.06rem;font-weight:600;min-height:52px}
+.naver-book b {font-family:Arial,sans-serif;font-weight:900;font-size:1.3rem}
+.naver-book:focus-visible, .naver-book:hover {outline:2px solid #24553b;outline-offset:3px}
+.naver-book + .review-links {margin-top:1rem}
+#space-photo img {width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){.naver-book{justify-content:center;width:100%}.space-en{letter-spacing:0}.space-tabs button{min-height:48px}}
+
+.space-tabs button {display:grid;grid-template-columns:auto 1fr;gap:.2rem .55rem;align-content:center;align-items:baseline;word-break:keep-all}
+.space-tabs button .space-en {grid-column:2;margin:0;white-space:normal}
+.object-status {display:block;font-size:.8rem;line-height:1.5;padding-top:.25rem;color:#555647}
+
+.refund-table {border-collapse:collapse;margin:1rem 0;max-width:100%;text-align:left}
+.refund-table caption {text-align:left;padding-bottom:.55rem}
+.refund-table th,.refund-table td {padding:.55rem 1rem .55rem 0;border-bottom:1px solid #b7b3a7}
+
+/* Visit steps and paired contact links */
+#journey .journey-list li {grid-template-columns:4.1rem minmax(0,1fr);gap:clamp(10px,2vw,20px)}
+#journey .journey-list li>span {font:500 .875rem/1.6 sans-serif;white-space:nowrap;letter-spacing:.015em}
+.detail-page-copy .detail-cta,.detail-page-copy .kakao-link {display:inline-flex;align-items:center;min-height:44px;vertical-align:middle;font-size:15px}
+.detail-page-copy .detail-cta {margin-right:1.25rem}
+.detail-page-copy .detail-cta+.kakao-link {margin-top:25px}
+.object-caption .object-status {font-size:.94rem}
+
+/* Korean reading sizes. Printed workshop handout retains its own measurements. */
+@media screen {
+  .site-header nav a, .site-header nav #menu-open {font-size:clamp(13px,1.1vw,16px)}
+  .opening .hero-copy .eyebrow {font-size:clamp(12px,1.05vw,15px)}
+  .opening .hero-copy .hero-desc {font-size:clamp(15px,1.25vw,17px);max-width:min(42ch,100%)}
+  .opening-action, .opening-actions-secondary a {font-size:clamp(14px,1.16vw,16px)}
+  .opening .hero-bottom a, .opening .hero-bottom button {font-size:13px}
+  .site-footer .footer-links a, .site-footer .footer-contact a, .site-footer .footer-top a, .site-footer .footer-contact,
+  .site-footer .footer-top p {font-size:clamp(14px,1.16vw,16px);line-height:1.65}
+  main .line-link, .chapter .quiet-link, .work-description .line-link, .craft-aside .line-link, main .text-link, main .back-to-list, .experience-caption .line-link, .exhibit-info .line-link {font-size:clamp(14px,1.2vw,17px);min-height:42px}
+  main .object-caption p, main .detail-page-copy dd, main .detail-page-copy dt, main .detail-page-copy .fine-note, .inquiry-field .field-note, main .journey-list p, main .journey .fine-note, main .experience-caption, main .experience-title p, main .facility-facts>div>span:not(.space-en), .work-facts span {font-size:clamp(14px,1.18vw,16px);line-height:1.65}
+  main .story-opening-grid .story-lead, main .works-heading p, main .work-description p, main .project-intro>p, main .exhibit-info p, main .project-bottom p, main .craft-aside p, main .history-heading p:not(.eyebrow), main .timeline p, main .profile-toolbar p, main .detail-page-copy .detail-description, main .experience-opening>p:not(.eyebrow), main .section-heading p:not(.eyebrow), main .visit-title-row p, main .visit-contact p, main .faq details p, main .archive-row p, main .experience-title div p {font-size:clamp(15px,1.22vw,18px);line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+  main .experience-opening .review-links {margin-block:1.25rem 1.6rem}
+  main .experience-caption {gap:10px;flex-wrap:wrap;align-items:center}
+  main .experience-caption span {font-size:14px}
+  main .faq details summary, main .space-tabs button {font-size:clamp(15px,1.25vw,18px)}
+  main .archive-filters button, main .page-anchor-nav a, main .work-image-tools button, main .work-image-tools #work-image-label, main [data-detail-photo] span, main .photo-open, main .texture-open, main .breadcrumbs a, main .breadcrumbs span {font-size:14px}
+  main .page-anchor-nav, main .archive-filters {flex-wrap:wrap;row-gap:8px}
+  main .page-anchor-nav a, main .archive-filters button {min-height:40px;display:inline-flex;align-items:center}
+  main .review-editorial>.eyebrow, main .history-heading .eyebrow, main .experience-opening>.eyebrow {font-size:12px;line-height:1.6}
+  main .work-image-tools {flex-wrap:wrap;gap:10px}
+  .opening .opening-actions-primary {flex-wrap:wrap}
+}
+@media screen and (max-width:460px) {
+  main .experience-title div p {font-size:14px;text-wrap:pretty}
+  .experience-caption .line-link {margin-left:auto}
+  .site-header nav {gap:14px}
+  .site-header .wordmark {max-width:44vw}
+  main .detail-image-stage .texture-open {font-size:13px}
+  main .experience-opening .review-links {gap:10px 18px}
+  main .experience-opening .review-links a {gap:12px}
+  .site-footer .footer-links {column-gap:1.2rem;row-gap:.75rem;flex-wrap:wrap}
+}
+@media screen {
+  body main .line-link, main .blog-strip .line-link, main .review-links a.line-link, main .collection-nav a, main .plain-steps li, main .collection-note>p, main .comparison-description, main .kit-sample-caption, main .space-photo button.photo-open, main .address-tools button.address-copy, main .visit-contact p.fine-note, main .blog-strip p, main .experience-caption span {font-size:clamp(14px,1.15vw,16px);line-height:1.65}
+  main .collection-nav, main .breadcrumb {flex-wrap:wrap;row-gap:.45rem}
+  main .breadcrumb, main .breadcrumb span, main .breadcrumb a {font-size:13px;line-height:1.55}
+  main .experience-title h1, main .experience-title div p {text-wrap:balance}
+}
+@media screen {
+  main .program-grid .object-caption p, main .jari-comparison .comparison-description,
+  main .archive-feature .line-link, main .archive-feature p:not(.eyebrow), main .ordering .editorial-split p:not(.eyebrow) {font-size:clamp(14px,1.15vw,16px);line-height:1.7}
+  .inquiry-review .inquiry-actions>* {font-size:15px;padding-inline:.6rem;min-height:48px}
+  .inquiry-review .inquiry-actions .chat-action {background-color:#fae462;color:#272216}
+  .inquiry-review .copy-feedback {font-size:15px;line-height:1.65;margin:1rem 0}
+  .inquiry-review .copy-feedback:empty {display:none}
+}
+@media screen and (max-width:440px) {
+  .inquiry-review .inquiry-actions {grid-template-columns:minmax(0,1fr)}
+}
+@media screen {
+  main #space-description {font-size:clamp(15px,1.2vw,17px);line-height:1.7;word-break:keep-all}
+  main .page-anchor-nav~section[id] {scroll-margin-top:88px}
+}
+@media screen and (max-width:550px) {
+  main .page-anchor-nav {justify-content:center;gap:0 8px;padding-block:6px;overflow:visible}
+  main .page-anchor-nav a {justify-content:center;min-width:29%;font-size:14px}
+  main .page-anchor-nav>a::after {bottom:1px}
+  main .page-anchor-nav~section[id] {scroll-margin-top:106px}
+}
+@media screen {
+  main .story-opening-grid figcaption, main .story-opening-grid figcaption a {font-size:14px;line-height:1.65}
+  main .story-opening-grid figcaption {margin-top:.6rem;word-break:keep-all}
+}
+
+/* A single location at a time keeps the map out of the way of the itinerary. */
+#around .area-map {display:grid;grid-template-columns:minmax(11rem,1fr) minmax(0,3fr);gap:clamp(20px,4vw,64px);margin:2.25rem auto 3rem}
+#around .area-options h3 {margin:0 0 1.1rem;font-size:clamp(21px,2vw,28px)}
+.area-places:not([hidden]) {display:grid;gap:0}
+.area-places button {display:flex;align-items:center;justify-content:space-between;min-height:46px;border-bottom:1px solid #c9c5b9;padding:.65rem .4rem;font:inherit;font-size:16px;text-align:left;line-height:1.5}
+.area-places button[aria-pressed=true] {color:#263955;font-weight:600;box-shadow:inset 0 -2px #35445d}
+.area-places button[aria-pressed=true]::after {content:"";width:7px;height:7px;border-radius:50%;background:#927a43;margin-left:.3rem}
+.area-places button:focus-visible {outline:2px solid var(--indigo,#35445d);outline-offset:2px}
+.area-canvas {min-width:0;display:flex;flex-direction:column}
+#area-frame {width:100%;display:block;flex:1;min-height:clamp(330px,32vw,496px);border:0;background:#e9e8e1}
+#around .area-caption {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;font-size:14px;line-height:1.55;margin:.8rem 0 0;max-width:none;color:#53554d}
+#area-location {font-weight:600;color:#27374f}
+@media(max-width:740px) {
+  #around .area-map {grid-template-columns:minmax(0,1fr);gap:1.25rem}
+  .area-places:not([hidden]) {grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+  .area-places button {font-size:14px;min-height:44px;padding-inline:.15rem}
+  #area-frame {height:340px;min-height:340px}
+}
