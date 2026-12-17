@@ -403,6 +403,8 @@ main h1 { text-wrap: balance; }
 .space-tabs button .space-en {grid-column:2;margin:0;white-space:normal}
 .object-status {display:block;font-size:.8rem;line-height:1.5;padding-top:.25rem;color:#555647}
 
+/* Avoid a drifting deep link while preceding gallery images load. */
+html:has(#refund:target) {scroll-behavior:auto}
 #refund {
   display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);
   grid-template-areas:"heading table" "notes table";align-items:start;
