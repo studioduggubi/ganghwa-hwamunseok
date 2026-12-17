@@ -33,7 +33,7 @@
     if(last)last.finished.catch(()=>{}).finally(()=>veil.remove());else veil.remove();
   }
   // A veil changes with the image instead of translating the entire layout.
-  window.GanghwaMotion={imageChanged:el=>threadReveal(el)};
+  window.GanghwaMotion={openViewer,imageChanged:el=>threadReveal(el)};
   document.body.classList.add('craft-motion');
 
   const imageSelectors='.story-opening-grid>figure,.process-row>figure,.collection-opening>figure,.archive-feature>a,.facility-panorama,.visit-page-layout>figure,.detail-image-stage';

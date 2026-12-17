@@ -513,9 +513,13 @@ main h1 { text-wrap: balance; }
   #works .work-tabs button > span {font-size:11px}
 }
 
-/* Identity guide, pp. 12–13. A single reversed signature closes every page. */
-:root { --navy-deep:#262864; --navy:#21289f; }
-body .site-footer, body .projects, body .archive-opening, body .project-detail .detail-image-stage {
+/* Muted web backgrounds. Keep the identity artwork in the guide's original navy. */
+:root {
+  --navy-deep:#282c47;
+  --navy-shadow:25,29,51;
+  --navy:#21289f;
+}
+body .site-footer, body .projects, body .archive-opening, body.project-detail .detail-image-stage {
   background-color:var(--navy-deep);
   --veil:var(--navy-deep);
 }
@@ -609,7 +613,7 @@ body .site-footer, body .projects, body .archive-opening, body .project-detail .
   transform:translateY(var(--name-photo-offset,0%));
 }
 #brand-name::after {
-  inset:0;background:linear-gradient(180deg,rgba(23,26,69,.40),rgba(23,26,69,.50) 50%,rgba(23,26,69,.7));
+  inset:0;background:linear-gradient(180deg,rgba(var(--navy-shadow),.40),rgba(var(--navy-shadow),.50) 50%,rgba(var(--navy-shadow),.7));
 }
 #brand-name .name-art {width:var(--name-width);margin:clamp(32px,4vw,66px) auto}
 #brand-name .name-signature {width:100%;display:block;height:auto}
@@ -656,30 +660,20 @@ body .site-footer, body .projects, body .archive-opening, body .project-detail .
 #cases figure:has(img[src$="gugak-event-v2.webp"]) {width: min(100%,24rem);justify-self:center}
 @media(min-width:761px){
   #wanggol-year .process-steps,#prepare .process-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-  #prepare .process-grid figure:last-child {grid-column:span 2}
-  #prepare .process-grid figure:last-child img {aspect-ratio:2.44}
   #weave .review-gallery {grid-template-columns:repeat(3,minmax(0,1fr))}
   #weave .review-gallery img {aspect-ratio:3/2}
   #design .review-gallery {grid-template-columns:1.92fr 1fr}
   #phoenix-story .review-gallery {grid-template-columns:1.2fr 1fr}
-  #workshop .review-gallery {grid-template-columns:.83fr 1.33fr .75fr}
-  #workshop .review-gallery img {aspect-ratio:auto;height:auto}
 }
 @media(min-width:1050px) {
   #wanggol-year .process-steps,#prepare .process-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
-  #prepare .process-grid figure:nth-last-child(2) img,#prepare .process-grid figure:nth-last-child(3) img {aspect-ratio:1.14}
-  #prepare .process-grid figure:last-child img {aspect-ratio:auto}
 }
 @media(max-width:760px) {
   #prepare .process-grid,#wanggol-year .process-steps {grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 15px}
-  #prepare .process-grid figure:last-child {grid-column:span 2}
-  #prepare .process-grid figure:last-child img {aspect-ratio:auto}
   #weave .review-gallery img,#workshop .review-gallery img {aspect-ratio:auto}
 }
 @media(max-width:540px){
-  #prepare .process-grid,#wanggol-year .process-steps {grid-template-columns:minmax(0,1fr)}
-  #prepare .process-grid figure:last-child {grid-column:auto}
-  #prepare .process-grid img,#wanggol-year .process-steps img {aspect-ratio:auto}
+  #wanggol-year .process-steps {grid-template-columns:minmax(0,1fr)}
 }
 /* Remove the narrow white scan edge without touching the master artwork. */
 #phoenix-story .revision-photo[src$="PR010-A003.webp"],.detail-image-stage>img:is([src$="PR010-A001.webp"],[src$="PR010-A003.webp"]),.work-photo img[src$="PR010-A001.webp"] {object-view-box:inset(1.15% .85%)}
@@ -687,3 +681,99 @@ body .site-footer, body .projects, body .archive-opening, body .project-detail .
   .hands-script {font-size:min(13.7vw,57px)}
   .hands-script em {margin-left:.6em}
 }
+
+/* The studio archive. Frame the whole photograph on the first view. */
+.project-glimpses {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,56px);padding-block:clamp(22px,3vw,48px) clamp(52px,6vw,105px)}
+.project-glimpses a {display:grid;gap:6px;color:var(--paper);text-decoration:none}
+.project-glimpses img {width:100%;aspect-ratio:1.58;object-fit:cover;margin-bottom:12px;border:var(--photo-frame-small,4px) solid var(--gold)}
+.project-glimpses small {color:var(--gold-light);font:13px/1.5 Arial,sans-serif;letter-spacing:.09em}
+.project-glimpses strong {display:flex;justify-content:space-between;gap:6px;font:400 clamp(19px,2.1vw,35px)/1.5 var(--serif);word-break:keep-all}
+.project-glimpses a:hover strong {color:var(--gold-light)}
+.field-album,.detail-page-layout>* {min-width:0}
+.field-album {--shape:1.34}
+.field-album:is([data-album=PR014],[data-album=PR015],[data-album=PR013],[data-album=PR010],[data-album=AR002]){--shape:1.5}
+.field-album:is([data-album=PR002],[data-album=PR004]){--shape:1.26}
+.field-album:is([data-album=PR003],[data-album=PR007],[data-album=PR008],[data-album=PR009],[data-album=PR012],[data-album=AR010]){--shape:1}
+.field-album:is([data-album=PR005],[data-album=PR006],[data-album=AR012],[data-album=AR005],[data-album=AR001],[data-album=PR011]){--shape:.78}
+.album-window{display:grid;place-items:center;width:100%}
+body .field-album .detail-image-stage {position:relative;overflow:hidden;touch-action:pan-y pinch-zoom;aspect-ratio:var(--shape);width:min(100%,calc(var(--shape)*min(72svh,890px)));height:auto;min-height:0;background:var(--navy-deep)}
+body .field-album .detail-image-stage>img {width:100%;height:100%;object-fit:cover;object-position:center;cursor:zoom-in;user-select:none;-webkit-user-select:none}
+.album-line,.album-current,.album-arrows {display:flex;align-items:center}
+.album-line {justify-content:space-between;gap:12px;margin:12px 0}
+main .field-album .album-current {margin:0;gap:clamp(9px,1.3vw,23px);font-size:clamp(15px,1.18vw,19px);line-height:1.5;word-break:keep-all}
+.album-index {font:14px/1.4 Arial,sans-serif;letter-spacing:.04em;color:#756441;font-variant-numeric:tabular-nums;white-space:nowrap}
+.album-arrows {gap:5px;flex:none}
+.album-arrows button {width:44px;height:44px;border:1px solid #ac9c6da8;border-radius:50%;font:22px/1 Arial;color:var(--navy-deep)}
+.album-arrows button:hover,.album-arrows button:focus-visible {background:var(--navy-deep);color:var(--paper)}
+.field-album .photo-choices {display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;margin:0;padding:2px 0 7px;scrollbar-width:thin;scrollbar-color:#ac9c6d transparent}
+.field-album .photo-choices button {display:block;flex:0 0 clamp(74px,calc((100% - 50px)/6),106px);width:auto;opacity:.76;padding:0 0 7px;border-width:0 0 2px;transition:opacity .15s}
+.field-album .photo-choices button[aria-pressed=true],.field-album .photo-choices button:hover {opacity:1;border-color:var(--navy-deep)}
+.field-album .photo-choices button:focus-visible {outline-offset:-2px}
+.field-album .photo-choices button>img,.field-album .photo-choices button>i {display:block;width:100%;aspect-ratio:4/3;object-fit:cover;height:auto;border:0}
+.field-album .photo-choices button>i {background-image:var(--strip);background-size:calc(var(--count)*100%) 100%}
+.field-view {position:relative;display:block;width:100%;background:transparent;cursor:zoom-in;overflow:hidden;text-align:left;border:0;padding:0}
+.field-view img {width:100%;display:block;aspect-ratio:1.46;object-fit:cover;box-sizing:border-box;border:var(--photo-frame-small,5px) solid var(--gold)}
+.field-view>span {display:grid;place-items:center;position:absolute;right:11px;bottom:11px;width:34px;height:34px;border-radius:50%;color:white;background:rgba(30,34,57,.8);font:20px/1 Arial}
+.field-view:hover>span,.field-view:focus-visible>span {background:var(--navy-deep)}
+.field-steps {display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+.field-steps button {min-width:36px;height:40px;padding:0 8px;border-bottom:1px solid var(--gold);color:var(--navy-deep);font:14px/1 Arial}
+.field-steps button[aria-pressed=true] {background:var(--navy-deep);color:white;border-color:var(--navy-deep)}
+.field-card output {display:block;margin:8px 0 0;font-size:14px;color:#635c51;line-height:1.6}
+#prepare .process-grid figcaption span {display:block;font-size:clamp(15px,1.15vw,18px);color:var(--ink);line-height:1.65}
+#prepare .process-grid figcaption {margin-top:10px}
+.field-grid,.case-pair,.workshop-plan {display:grid;gap:clamp(18px,2.45vw,46px);margin:clamp(22px,3vw,50px) 0;align-items:start}
+.field-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+.field-grid figure,.case-pair figure {margin:0}
+.field-grid figcaption {margin-top:10px;font-size:clamp(15px,1.25vw,20px);line-height:1.6;word-break:keep-all}
+.workshop-notes {grid-template-columns:repeat(3,minmax(0,1fr))}
+.journey-notes {grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4vw}
+.case-pair {grid-template-columns:5fr 8fr;gap:clamp(24px,4vw,78px)}
+.case-pair .field-view img {height:auto;aspect-ratio:auto}
+.case-pair figcaption h3,.workshop-plan h3 {font:400 clamp(22px,2.35vw,40px)/1.45 var(--serif);letter-spacing:-.045em;margin:18px 0 10px}
+#workshop .case-pair figcaption p,#workshop .workshop-plan p {font-size:clamp(16px,1.2vw,20px);line-height:1.85;margin:0;max-width:54ch}
+.workshop-plan {grid-template-columns:1.35fr 1fr;align-items:center;border-top:1px solid var(--gold);padding-top:clamp(24px,4vw,64px)}
+.workshop-plan h3 {margin-top:0}
+.workshop-plan .review-links {justify-content:flex-end}
+@media(max-width:950px) {
+ .field-grid:not(.workshop-notes){grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
+ .workshop-plan {grid-template-columns:1fr;gap:8px}
+ .workshop-plan .review-links {justify-content:flex-start}
+}
+@media(max-width:760px) {
+ .album-arrows {gap:4px}
+ .album-arrows button {width:41px;height:41px}
+ main .field-album .album-current{flex-direction:column;align-items:start;gap:2px}
+ .field-album .photo-choices button {flex-basis:clamp(65px,20vw,89px)}
+ .field-album .photo-choices {gap:8px}
+ .case-pair,.workshop-notes {grid-template-columns:1fr}
+ .project-glimpses{grid-template-columns:1fr;gap:14px}
+ .project-glimpses a{grid-template-columns:33% 1fr;align-items:end;gap:2px 16px}
+ .project-glimpses img{grid-row:span 2;margin:0;aspect-ratio:1.32}
+ .project-glimpses small{font-size:12px}
+ .project-glimpses strong{font-size:18px;align-self:start}
+ .field-view>span{width:32px;height:32px;right:7px;bottom:7px}
+}
+@media(max-width:500px) {
+ .field-grid.journey-notes {grid-template-columns:1fr}
+ .journey-notes figure {display:flex;gap:15px;align-items:center}
+ .journey-notes .field-view {flex:0 0 46%}
+ .journey-notes figcaption{margin:0;font-size:16px}
+ .field-steps button{flex:1 0 38px}
+}
+:is(#workshop,#journey,#our-experience,.workshop-plan,.case-pair,.project-glimpses,.visit-opening,.experience-opening) :is(h1,h2,h3,strong) {word-break:keep-all;text-wrap:balance}
+#workshop .case-pair figcaption p, .field-card p, .field-grid figcaption, #prepare figcaption span {word-break:keep-all;text-wrap:pretty}
+#wanggol-year .field-guide {font-size:15px;line-height:1.55;color:#645e53;margin-top:9px}
+.group-limits {display:block;word-break:keep-all}
+#prepare .process-grid figure {margin:0}
+#prepare .process-grid .field-view img,#wanggol-year .process-steps .field-view img {aspect-ratio:1.5;object-fit:cover}
+#prepare .process-grid img[src$="prep-18-drying.webp"] {object-position:50% 24%}
+@media(max-width:760px){
+  #prepare .process-grid .field-view img {aspect-ratio:1.15}
+  #prepare .process-grid figcaption span {font-size:15px}
+  #prepare .process-grid figcaption {line-height:1.5}
+  .experience-opening .review-links {display:flex;flex-wrap:wrap;gap:8px 16px}
+  .experience-opening .review-links a {font-size:15px;flex:none}
+  .field-steps button{min-height:44px}
+  .group-limits {font-size:15px}
+}
+@media(max-width:359px){#prepare .process-grid{grid-template-columns:minmax(0,1fr)}}
