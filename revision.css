@@ -658,29 +658,23 @@ body .site-footer, body .projects, body .archive-opening, body.project-detail .d
   .name-signature .ink > * {mask:none!important}
 }
 /* Stage photographs fill the frame. Product and document plates follow the source proportions. */
-#prepare .process-grid img {aspect-ratio:4/3}
-#prepare img[src$="prep-17-dye-2.webp"] {object-position:50% 32%}
-#prepare img[src$="prep-13-separate.webp"] {object-position:50% 64%}
-#prepare img[src$="prep-18-drying.webp"] {object-position:63% 50%}
-#prepare img[src$="prep-19-stripping.webp"] {object-position:48% center}
-#prepare .process-grid figcaption {word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;line-height:1.6}
 #design .review-gallery img,#create .review-gallery img {height:auto;aspect-ratio:auto}
 #design-korea .review-gallery img {aspect-ratio:1;object-position:50% 48%}
 #workshop img[src$="workshop-samsung-v2.webp"] {object-position:50% 53%}
 #cases img[src$="gugak-event-v2.webp"] {aspect-ratio:auto;height:auto;max-height:none}
 #cases figure:has(img[src$="gugak-event-v2.webp"]) {width: min(100%,24rem);justify-self:center}
 @media(min-width:761px){
-  #wanggol-year .process-steps,#prepare .process-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #wanggol-year .process-steps {grid-template-columns:repeat(2,minmax(0,1fr))}
   #weave .review-gallery {grid-template-columns:repeat(3,minmax(0,1fr))}
   #weave .review-gallery img {aspect-ratio:3/2}
   #design .review-gallery {grid-template-columns:1.92fr 1fr}
   #phoenix-story .review-gallery {grid-template-columns:1.2fr 1fr}
 }
 @media(min-width:1050px) {
-  #wanggol-year .process-steps,#prepare .process-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #wanggol-year .process-steps {grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:760px) {
-  #prepare .process-grid,#wanggol-year .process-steps {grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 15px}
+  #wanggol-year .process-steps {grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 15px}
   #weave .review-gallery img,#workshop .review-gallery img {aspect-ratio:auto}
 }
 @media(max-width:540px){
@@ -730,8 +724,6 @@ main .field-album .album-current {margin:0;gap:clamp(9px,1.3vw,23px);font-size:c
 .field-steps button {min-width:36px;height:40px;padding:0 8px;border-bottom:1px solid var(--gold);color:var(--navy-deep);font:14px/1 Arial}
 .field-steps button[aria-pressed=true] {background:var(--navy-deep);color:white;border-color:var(--navy-deep)}
 .field-card output {display:block;margin:8px 0 0;font-size:14px;color:#635c51;line-height:1.6}
-#prepare .process-grid figcaption span {display:block;font-size:clamp(15px,1.15vw,18px);color:var(--ink);line-height:1.65}
-#prepare .process-grid figcaption {margin-top:10px}
 .field-grid,.case-pair,.workshop-plan {display:grid;gap:clamp(18px,2.45vw,46px);margin:clamp(22px,3vw,50px) 0;align-items:start}
 .field-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
 .field-grid figure,.case-pair figure {margin:0}
@@ -775,16 +767,62 @@ main .field-album .album-current {margin:0;gap:clamp(9px,1.3vw,23px);font-size:c
 #workshop .case-pair figcaption p, .field-card p, .field-grid figcaption, #prepare figcaption span {word-break:keep-all;text-wrap:pretty}
 #wanggol-year .field-guide {font-size:15px;line-height:1.55;color:#645e53;margin-top:9px}
 .group-limits {display:block;word-break:keep-all}
-#prepare .process-grid figure {margin:0}
-#prepare .process-grid .field-view img,#wanggol-year .process-steps .field-view img {aspect-ratio:1.5;object-fit:cover}
-#prepare .process-grid img[src$="prep-18-drying.webp"] {object-position:50% 24%}
+#wanggol-year .process-steps .field-view img {aspect-ratio:1.5;object-fit:cover}
 @media(max-width:760px){
-  #prepare .process-grid .field-view img {aspect-ratio:1.15}
-  #prepare .process-grid figcaption span {font-size:15px}
-  #prepare .process-grid figcaption {line-height:1.5}
   .experience-opening .review-links {display:flex;flex-wrap:wrap;gap:8px 16px}
   .experience-opening .review-links a {font-size:15px;flex:none}
   .field-steps button{min-height:44px}
   .group-limits {font-size:15px}
 }
-@media(max-width:359px){#prepare .process-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* The three smaller frames show details of the preceding photograph. */
+#prepare .process-grid {
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:clamp(26px,3.4vw,58px) clamp(14px,1.6vw,32px);container-type:inline-size;
+}
+#prepare figure {grid-column:span 4;min-width:0}
+#prepare figure:is(:nth-child(2),:nth-child(8),:nth-child(10)){grid-column:span 3}
+#prepare figure:nth-child(3){grid-column:span 5}
+#prepare figure:is(:nth-child(5),:nth-child(7),:nth-child(9)){grid-column:span 2}
+#prepare .field-view {
+  height:18vw;height:19cqi;border:var(--photo-frame-small,5px) solid var(--gold);
+}
+#prepare figure:nth-child(-n+3) .field-view{height:22vw;height:23cqi}
+#prepare .process-grid .field-view img {width:100%;height:100%;object-fit:cover;border:0}
+#prepare img[src$="prep-13-separate.webp"]{transform:scale(1.85);transform-origin:65% 91%}
+#prepare img[src$="prep-15-fibre.webp"]{object-position:12% 50%;transform:scale(2.13);transform-origin:30% 42%}
+#prepare img[src$="prep-16-separate.webp"]{object-position:right center;transform:scale(2.48);transform-origin:87% 62%}
+#prepare img[src$="prep-15-dew.webp"]{object-position:50% 30%}
+#prepare img[src$="prep-16-dry-sorting.webp"]{object-position:left 40%}
+#prepare img[src$="prep-17-dye-2.webp"]{object-position:center 37%}
+#prepare img[src$="prep-18-drying.webp"]{object-position:60% 28%}
+#prepare img[src$="prep-19-stripping.webp"]{object-position:39% center}
+#prepare .field-view small {
+  position:absolute;left:0;top:0;color:var(--paper);background:var(--navy-deep);
+  font:500 13px/1.45 Arial,'Apple SD Gothic Neo',sans-serif;padding:4px 10px;
+}
+#prepare figcaption {
+  display:flex;align-items:baseline;gap:.64em;margin-top:12px;
+  font-size:clamp(15px,1.2vw,19px);line-height:1.55;word-break:keep-all;
+  overflow-wrap:anywhere;color:var(--ink);
+}
+#prepare figcaption b {white-space:nowrap;flex:none;font:normal 1.06em/1 Georgia,serif;color:#756239;font-variant-numeric:tabular-nums}
+#prepare figcaption span {text-wrap:balance;min-width:0}
+@media(max-width:960px){
+  #prepare .process-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(12px,2.6vw,25px)}
+  #prepare .process-grid figure:nth-child(n){grid-column:auto}
+  #prepare .process-grid figure:nth-child(3){grid-column:1/-1}
+  #prepare .process-grid figure .field-view {height:36vw;height:39cqi}
+  #prepare .process-grid figure:nth-child(3) .field-view {height:43vw;height:45cqi}
+  #prepare figcaption {gap:.45em;margin-top:9px;font-size:clamp(15px,2.2vw,17px)}
+}
+@media(max-width:519px){
+  #prepare .process-grid figure:is(:nth-child(10),:nth-child(11)){grid-column:1/-1}
+  #prepare .process-grid figure:nth-child(10) .field-view {height:55vw;height:61cqi}
+  #prepare .process-grid figure:nth-child(11) .field-view {height:41vw;height:45cqi}
+  #prepare .field-view small {padding:3px 7px}
+}
+@media(max-width:359px){
+  #prepare .process-grid {grid-template-columns:minmax(0,1fr)}
+  #prepare .process-grid figure .field-view {height:57vw;height:64cqi}
+}
