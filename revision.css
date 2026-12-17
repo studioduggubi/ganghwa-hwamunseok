@@ -29,7 +29,7 @@
   .gugak-opening .revision-photo{border-width:4pt}
 }
 @media(max-width:355px){.collection-grid{grid-template-columns:1fr}}
-.review-gallery img[src$="gugak2.webp"]{object-fit:contain;background:#292625}
+.review-gallery img[src$="gugak2.webp"]{height:auto;aspect-ratio:auto}
 .review-gallery img[src$="workshop2.webp"]{object-position:center 60%}
 [data-page="collection"] .collection-opening{display:block;max-width:unset;padding-block:clamp(2.5rem,6vw,5rem) 1.5rem}
 [data-page="collection"] .collection-opening h1{font-size:clamp(2.6rem,7vw,6.1rem);line-height:1.1;margin:1rem 0 1.1rem}
@@ -40,7 +40,7 @@
 .editorial-feature{border-top:1px solid var(--line)}
 .feature-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(1rem,4vw,3.5rem);margin-block:1.4rem}
 .feature-split>.review-gallery{grid-column:1/-1;margin:0;width:100%}
-.feature-preserve img{aspect-ratio:4/3;object-fit:contain;background:var(--paper)}
+.feature-preserve img{aspect-ratio:auto;height:auto;object-fit:cover}
 .feature-list{list-style:none;padding:0;margin:0;counter-reset:feature}
 .feature-list li{position:relative;padding:.75rem 0 .75rem 2.15rem;border-bottom:1px solid var(--line);counter-increment:feature}
 .feature-list li::before{content:counter(feature,decimal-leading-zero);position:absolute;inset-inline-start:0;inset-block-start:1.04rem;color:var(--gold-ink);font-size:.75rem}
@@ -267,7 +267,7 @@
 .process-steps li h4 { margin-bottom: .1rem; }
 .process-steps p { margin-top: .1rem; }
 .process-steps figure { margin: 0; }
-.process-steps img, .process-grid img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #e9e3d8; }
+.process-steps img, .process-grid img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .process-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 .facility-facts-v2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); margin-top: 2rem; }
 .course-heading { margin-top: 3rem; }
@@ -278,7 +278,7 @@
 .revision-menu-secondary { margin: .9rem 0; }
 .revision-menu-secondary .review-links { margin: .5rem 0; }
 .managed-detail #cms-body { max-width: 70ch; }
-.managed-detail img { max-height: 36rem; width: 100%; object-fit: contain; }
+.managed-detail img { width: auto; height: auto; max-width: 100%; max-height: 36rem; margin-inline: auto; object-fit: cover; }
 .managed-detail p { margin-block: 1rem; }
 @media (max-width: 760px) {
   .revision-menu.full-menu { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -351,10 +351,10 @@ main h1 { text-wrap: balance; }
 .gugak-opening > figure > .revision-photo {
   width: 100%;
   height: auto;
-  max-height: 60vh;
+  max-height: none;
   margin: 0;
-  object-fit: contain;
-  background: #e8e2d5;
+  aspect-ratio: auto;
+  object-fit: cover;
 }
 .story-opening-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.4rem clamp(2rem, 4vw, 4rem); }
 .story-opening-grid .story-lead { grid-column: 1; grid-row: 1; }
@@ -511,4 +511,84 @@ main h1 { text-wrap: balance; }
   #works .work-tabs button {grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline;min-height:46px;padding:6px 0}
   #works .work-tabs button strong {white-space:normal;word-break:keep-all;line-height:1.55}
   #works .work-tabs button > span {font-size:11px}
+}
+
+/* Identity guide, pp. 12–13. A single reversed signature closes every page. */
+:root { --navy-deep:#262864; --navy:#21289f; }
+body .site-footer, body .projects, body .archive-opening, body .project-detail .detail-image-stage {
+  background-color:var(--navy-deep);
+  --veil:var(--navy-deep);
+}
+.site-footer .footer-top {align-items:center;gap:18px}
+.site-footer .footer-top p {max-width:none;color:#fff;font-size:clamp(19px,1.6vw,27px);line-height:1.55}
+.site-footer .footer-top p br {display:none}
+.site-footer .footer-top p br::after {content:" "}
+.site-footer .footer-top a {padding:.5rem 0;white-space:nowrap}
+.site-footer .footer-links {color:#e0d7c0;margin-top:clamp(24px,2.6vw,42px)}
+.site-footer .footer-contact {margin-bottom:0}
+.site-footer .footer-brand {
+  display:block;width:min(83%,1060px);margin:clamp(30px,4.4vw,80px) auto;
+}
+.site-footer .footer-brand img {display:block;width:100%;height:auto;filter:brightness(0) invert(1)}
+.site-footer .footer-bottom {font-size:clamp(12px,.93vw,15px);align-items:center}
+.site-footer a:focus-visible,.site-footer button:focus-visible {outline:2px solid #e0d7c0;outline-offset:5px}
+#brand-name {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,4.5vw,92px)}
+#brand-name .name-signature {display:block;width:100%;height:auto}
+#brand-name .name-copy {min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+#brand-name .name-copy p:not(.eyebrow) {font-size:clamp(16px,1.22vw,18px);line-height:1.8}
+#brand-name .name-copy h2 {font-size:clamp(1.8rem,4.2vw,4.2rem)}
+#brand-name .name-copy .eyebrow {margin-bottom:.65rem}
+@media(max-width:830px){
+  #brand-name {grid-template-columns:minmax(0,1fr)}
+  #brand-name .name-art {margin:4px auto 0;width:min(100%,555px)}
+  .site-footer .footer-brand {width:100%}
+  .site-footer .footer-top p br {display:initial}
+  .site-footer .footer-top p {font-size:clamp(17px,3.5vw,22px)}
+}
+@media print { .name-signature .ink > * {mask:none!important} }
+
+/* Stage photographs fill the frame. Product and document plates follow the source proportions. */
+#prepare .process-grid img {aspect-ratio:4/3}
+#prepare img[src$="prep-17-dye-2.webp"] {object-position:50% 32%}
+#prepare img[src$="prep-13-separate.webp"] {object-position:50% 64%}
+#prepare img[src$="prep-18-drying.webp"] {object-position:63% 50%}
+#prepare img[src$="prep-19-stripping.webp"] {object-position:48% center}
+#prepare .process-grid figcaption {word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;line-height:1.6}
+#design .review-gallery img,#create .review-gallery img {height:auto;aspect-ratio:auto}
+#design-korea .review-gallery img {aspect-ratio:1;object-position:50% 48%}
+#workshop img[src$="workshop-samsung-v2.webp"] {object-position:50% 53%}
+#cases img[src$="gugak-event-v2.webp"] {aspect-ratio:auto;height:auto;max-height:none}
+#cases figure:has(img[src$="gugak-event-v2.webp"]) {width: min(100%,24rem);justify-self:center}
+@media(min-width:761px){
+  #wanggol-year .process-steps,#prepare .process-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #prepare .process-grid figure:last-child {grid-column:span 2}
+  #prepare .process-grid figure:last-child img {aspect-ratio:2.44}
+  #weave .review-gallery {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #weave .review-gallery img {aspect-ratio:3/2}
+  #design .review-gallery {grid-template-columns:1.92fr 1fr}
+  #phoenix-story .review-gallery {grid-template-columns:1.2fr 1fr}
+  #workshop .review-gallery {grid-template-columns:.83fr 1.33fr .75fr}
+  #workshop .review-gallery img {aspect-ratio:auto;height:auto}
+}
+@media(min-width:1050px) {
+  #wanggol-year .process-steps,#prepare .process-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #prepare .process-grid figure:nth-last-child(2) img,#prepare .process-grid figure:nth-last-child(3) img {aspect-ratio:1.14}
+  #prepare .process-grid figure:last-child img {aspect-ratio:auto}
+}
+@media(max-width:760px) {
+  #prepare .process-grid,#wanggol-year .process-steps {grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 15px}
+  #prepare .process-grid figure:last-child {grid-column:span 2}
+  #prepare .process-grid figure:last-child img {aspect-ratio:auto}
+  #weave .review-gallery img,#workshop .review-gallery img {aspect-ratio:auto}
+}
+@media(max-width:540px){
+  #prepare .process-grid,#wanggol-year .process-steps {grid-template-columns:minmax(0,1fr)}
+  #prepare .process-grid figure:last-child {grid-column:auto}
+  #prepare .process-grid img,#wanggol-year .process-steps img {aspect-ratio:auto}
+}
+/* Remove the narrow white scan edge without touching the master artwork. */
+#phoenix-story .revision-photo[src$="PR010-A003.webp"],.detail-image-stage>img:is([src$="PR010-A001.webp"],[src$="PR010-A003.webp"]),.work-photo img[src$="PR010-A001.webp"] {object-view-box:inset(1.15% .85%)}
+@media(max-width:430px){
+  .hands-script {font-size:min(13.7vw,57px)}
+  .hands-script em {margin-left:.6em}
 }
