@@ -403,9 +403,34 @@ main h1 { text-wrap: balance; }
 .space-tabs button .space-en {grid-column:2;margin:0;white-space:normal}
 .object-status {display:block;font-size:.8rem;line-height:1.5;padding-top:.25rem;color:#555647}
 
-.refund-table {border-collapse:collapse;margin:1rem 0;max-width:100%;text-align:left}
-.refund-table caption {text-align:left;padding-bottom:.55rem}
-.refund-table th,.refund-table td {padding:.55rem 1rem .55rem 0;border-bottom:1px solid #b7b3a7}
+#refund {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);
+  grid-template-areas:"heading table" "notes table";align-items:start;
+  gap:1.1rem clamp(40px,6vw,110px);grid-template-rows:auto 1fr;
+  margin-block:clamp(38px,5vw,80px);padding-block:clamp(26px,3vw,50px);
+  border-block:1px solid var(--gold);scroll-margin-top:8px;
+  color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;
+  font-size:clamp(15px,1.15vw,18px);line-height:1.65;
+}
+#refund .refund-heading{grid-area:heading}
+#refund h3{font:400 clamp(26px,2.5vw,42px)/1.36 'Noto Serif KR',serif;letter-spacing:-.035em;color:var(--navy-deep);margin:0 0 .65rem}
+#refund .refund-notes{grid-area:notes}
+#refund p{font-size:inherit;line-height:1.65;text-wrap:pretty;margin:0}
+#refund p+p{margin-top:.58rem}
+#refund .review-links{margin:1.15rem 0 0}
+#refund .refund-table {
+  grid-area:table;width:100%;border-collapse:collapse;text-align:left;
+  font-size:clamp(15px,1.23vw,19px);font-variant-numeric:tabular-nums;line-height:1.55;
+}
+.refund-table th,.refund-table td {padding:.83em clamp(12px,1.5vw,26px);font-weight:400}
+.refund-table thead {color:var(--paper);background:var(--navy-deep)}
+.refund-table tbody tr{border-bottom:1px solid #b7b3a7}
+.refund-table :is(td,th):last-child{text-align:right;white-space:nowrap}
+.refund-table td{color:var(--navy-deep);font-weight:600}
+@media(max-width:830px) {
+  #refund {grid-template-areas:"heading" "table" "notes";grid-template-columns:minmax(0,1fr);grid-template-rows:auto;scroll-margin-top:28px}
+  .refund-table th,.refund-table td{padding:.78em clamp(8px,3vw,20px)}
+}
 
 /* Visit steps and paired contact links */
 #journey .journey-list li {grid-template-columns:4.1rem minmax(0,1fr);gap:clamp(10px,2vw,20px)}
