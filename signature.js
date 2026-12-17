@@ -1,84 +1,160 @@
-// Each moving mask follows a stroke. Only the original identity vector supplies visible ink.
+// Only a moving pen reveals the official outlines. No faded copy underneath.
 (() => {
-  const svg = document.querySelector('.name-signature');
+  const svg = document.querySelector('#brand-name .name-signature');
   if (!svg) return;
-  const paths = Array.from(svg.querySelector('.ink').children);
+  const panel = svg.closest('#brand-name');
+  const shapes = [...svg.querySelector('.ink').children];
   const ns = svg.namespaceURI;
-  const defs = document.createElementNS(ns,'defs');
+  const defs = document.createElementNS(ns, 'defs');
   svg.prepend(defs);
-  const motions = [];
-  let cursor = 0;
-  const trace = (index, ...lines) => {
-    const shape = paths[index];
-    const mask = document.createElementNS(ns,'mask');
-    mask.id = 'ganghwa-pen-'+index;
-    mask.setAttribute('maskUnits','userSpaceOnUse');
-    for (const [key,val] of Object.entries({x:0,y:0,width:1852,height:414})) mask.setAttribute(key,val);
-    defs.append(mask);
-    if (!lines.length) {
-      const {x,y,width:w,height:h} = shape.getBBox();
-      lines.push(w>=h ? 'M'+(x-1)+' '+(y+h/2)+'h'+(w+2) : 'M'+(x+w/2)+' '+(y-1)+'v'+(h+2));
+
+  // Each tuple is the pen-down time (ms), stroke duration and optional centreline.
+  // The straight pieces follow their own long axis. Bends stay in a single stroke.
+  const masks = new Map();
+  const strokes = [];
+  function pen(id, start, duration, d) {
+    const shape = shapes[id];
+    let mask = masks.get(shape);
+    if (!mask) {
+      mask = document.createElementNS(ns, 'mask');
+      mask.id = 'ganghwa-pen-' + id;
+      defs.append(mask);
+      masks.set(shape, mask);
     }
-    for (const d of lines) {
-      const line = document.createElementNS(ns,'path');
-      for(const [key,v] of Object.entries({d,stroke:'white',fill:'none','stroke-width':25,'stroke-linecap':'round','stroke-linejoin':'round'}))line.setAttribute(key,v);
-      mask.append(line);
-      const len = line.getTotalLength();
-      const duration = Math.max(45,len+16);
-      line.style.strokeDasharray = len+' '+(len+30);
-      motions.push({line,start:cursor,len,duration});
-      cursor += duration*(index>=43?.78:.62);
+    if (!d) {
+      const {x, y, width:w, height:h} = shape.getBBox();
+      d = w >= h ? 'M'+x+' '+(y+h/2)+'h'+w : 'M'+(x+w/2)+' '+y+'v'+h;
     }
-    return {shape,mask};
-  };
-  // Crown, rim and crossed strings of the gat.
-  const steps = [
-    trace(45,'M220 57H341','M245 34L214 248','M315 34L346 248','M196 225H365'),
-    trace(43,'M206 204C47 210 47 245 201 252'),
-    trace(44,'M354 204C513 210 513 245 359 252'),
-    trace(46,'M201 266L453 329','M359 266L106 329'),
-    // 강 · 화 · 도 · 령
-    trace(15),trace(16),trace(17),trace(7),trace(3,'M581 219a33 32 0 1 0 .1 0'),
-    trace(6),trace(10),trace(23,'M698 167C669 223 773 224 743 167'),trace(21),trace(8),trace(13),trace(18),
-    trace(11),trace(14),trace(12),trace(20),trace(9),
-    trace(0,'M1023 144H1092V180'),trace(4,'M1079 170H1026V209'),trace(5),trace(19),trace(22),trace(1),trace(2,'M1113 219a33 32 0 1 0 .1 0'),
-    // 화 · 문 · 석
-    trace(24),trace(26),trace(30,'M1267 167C1238 223 1342 224 1312 167'),trace(29),trace(25),trace(27),trace(28),
-    trace(32,'M1444 127V172H1548'),trace(40,'M1457 137H1561V183'),trace(33),trace(41),trace(35),trace(34),
-    trace(37,'M1676 128L1614 207'),trace(42,'M1673 149L1722 208'),trace(31),trace(39),trace(36),trace(38)
-  ];
-  const end = motions.at(-1).start+motions.at(-1).duration;
+    const line = document.createElementNS(ns, 'path');
+    line.setAttribute('d', d);
+    line.setAttribute('fill', 'none');
+    line.setAttribute('stroke', 'white');
+    line.setAttribute('stroke-width', '24');
+    line.setAttribute('stroke-linejoin', 'round');
+    // A square-cut leading edge keeps the small strokes from popping in as dots.
+    line.setAttribute('stroke-linecap', 'butt');
+    line.setAttribute('pathLength', '1');
+    line.style.strokeDasharray = '1.001 2';
+    mask.append(line);
+    strokes.push({line, start, duration});
+  }
+
+  // Each letter picks up the previous letter's movement while its own strokes
+  // retain their directions. Times are relative to the start of that letter.
+  function glyph(at, lines) {
+    for (const [id, delay, length, d] of lines) pen(id, at + delay, length, d);
+  }
+  // 갓 — the sides overlap, then the brim and the crossing ties.
+  glyph(0, [
+    [45,  0,132,'M218 57H342'],
+    [45, 86,174,'M245 34L214 248'],
+    [45,140,178,'M315 34L346 248'],
+    [45,256,143,'M195 225H366'],
+    [43,301,187,'M210 204C52 211 37 242 203 252'],
+    [44,354,187,'M350 204C508 211 523 242 357 252'],
+    [46,488,165,'M201 266L453 328'],
+    [46,556,165,'M359 266L106 328']
+  ]);
+
+  function hwa(at, ids, x) {
+    const [dot, bar, curve, stem, base, upright, tick] = ids;
+    glyph(at, [
+      [dot,0,62], [bar,45,112],
+      [curve,133,156,'M'+(x-20)+' 164c-34 62 74 62 40 0'],
+      [stem,274,54], [base,312,135], [upright,395,172], [tick,534,67]
+    ]);
+  }
+
+  // An even cadence, with a little more space at the word break.
+  glyph(236, [ // 강
+    [15,0,125], [16,101,91], [17,187,151], [7,293,62],
+    [3,344,248,'M581.4 219a33 32 0 1 0 0 64a33 32 0 1 0 0 -64']
+  ]);
+  hwa(368, [6,10,23,21,8,13,18], 720.6);
+  glyph(498, [ // 도
+    [11,0,161], [14,142,90], [12,218,131], [20,330,58], [9,380,202]
+  ]);
+  glyph(624, [ // 령
+    [0,0,127,'M1024 144H1092V180'],
+    [4,103,106,'M1079 170H1026V209'],
+    [5,197,83], [19,242,59], [22,297,59], [1,322,117],
+    [2,406,225,'M1113.4 219a33 32 0 1 0 0 64a33 32 0 1 0 0 -64']
+  ]);
+  hwa(784, [24,26,30,29,25,27,28], 1289.2);
+  glyph(908, [ // 문
+    [32,0,161,'M1444 127V172H1548'],
+    [40,97,158,'M1457 137H1561V183'],
+    [33,231,158], [41,361,55], [35,400,78], [34,466,143]
+  ]);
+  glyph(1028, [ // 석
+    [37,0,137,'M1676 126L1616 205'],
+    [42,104,112,'M1673 149L1719 207'],
+    [31,210,60], [39,258,133], [36,375,151], [38,505,113]
+  ]);
+
+  const end = Math.max(...strokes.map(s => s.start + s.duration));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let raf=0, enabled=false, previous=-1;
-  function draw(){
-    raf=0;
-    const r=svg.getBoundingClientRect();
-    const distance = Math.max(1,innerHeight*(innerWidth<=830 ? .25 : .39));
-    const progress = reduced.matches || document.body.classList.contains('motion-reduced') ? 1 :
-      Math.min(1,Math.max(0,(innerHeight*.97-r.top)/distance));
-    if(progress===previous)return;
-    previous=progress;
-    // Compensate for subpixel scroll rounding at the completed position.
-    const animate = progress < 1 - 1/distance;
-    if(animate!==enabled){
-      enabled=animate;
-      for(const {shape,mask} of steps) {
-        if(animate)shape.setAttribute('mask','url(#'+mask.id+')');
-        else shape.removeAttribute('mask');
-      }
+  const clamp = n => Math.min(1, Math.max(0,n));
+  const ease = t => t*t*(3-2*t);
+  let raf = 0, lastTick = null, time = 0, previous = end;
+
+  function paint(ms) {
+    if (previous === ms) return;
+    if (previous === end) {
+      for (const [shape,mask] of masks) shape.setAttribute('mask','url(#'+mask.id+')');
     }
-    if(!animate)return;
-    for(const {line,start,duration,len} of motions) {
-      const part=Math.max(0,Math.min(1,(progress*end-start)/duration));
-      line.style.strokeDashoffset=(len+14)*(1-part);
-      line.style.visibility=part===0?'hidden':'visible';
+    previous = ms;
+    if (ms === end) {
+      for (const shape of shapes) shape.removeAttribute('mask');
+      return;
+    }
+    for (const stroke of strokes) {
+      const t = clamp((ms-stroke.start)/stroke.duration);
+      if (stroke.previous === t) continue;
+      stroke.previous = t;
+      stroke.line.style.visibility = t === 0 ? 'hidden' : 'visible';
+      stroke.line.style.strokeDashoffset = 1.001 * (1 - (.35*t + .65*ease(t)));
     }
   }
-  function request(){if(!raf)raf=requestAnimationFrame(draw)}
-  addEventListener('scroll',request,{passive:true});addEventListener('resize',request);
-  addEventListener('pageshow',request);addEventListener('load',request);
+
+  function draw(now) {
+    raf = 0;
+    if (reduced.matches || document.body.classList.contains('motion-reduced')) {
+      panel.style.removeProperty('--name-photo-offset');
+      time = end; lastTick = null; paint(end);
+      return;
+    }
+    const r = panel.getBoundingClientRect();
+    const h = innerHeight;
+    if (r.top >= h) {
+      lastTick = null; time = 0; paint(0);
+      return;
+    }
+    if (r.bottom <= 0) {
+      time = end; paint(end);
+      return;
+    }
+    const depth = clamp((h-r.top)/(h+r.height));
+    panel.style.setProperty('--name-photo-offset',((depth-.5)*10).toFixed(3)+'%');
+    if (time === end) return;
+    const box = svg.getBoundingClientRect();
+    // Start as the first strokes enter the viewport. Pausing never strands a fragment.
+    const entry = box.top + box.height*.62;
+    if (lastTick === null && entry > h) { paint(0); return; }
+    const dt = lastTick === null ? 0 : Math.max(0,now-lastTick);
+    lastTick = now;
+    const lead = clamp((h-entry)/(.60*h));
+    time = Math.min(end, time + dt*(1 + .08*lead));
+    paint(time);
+    if (time < end) request();
+  }
+  function request(){ if (!raf) raf=requestAnimationFrame(draw); }
+  addEventListener('scroll',request,{passive:true});
+  addEventListener('resize',request);
+  addEventListener('pageshow',request);
   reduced.addEventListener('change',request);
   new MutationObserver(request).observe(document.body,{attributes:true,attributeFilter:['class']});
-  new ResizeObserver(request).observe(document.querySelector('#brand-name'));
-  document.fonts.ready.then(request);draw();
+  new ResizeObserver(request).observe(panel);
+  document.fonts.ready.then(request);
+  draw(performance.now());
 })();

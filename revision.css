@@ -532,21 +532,116 @@ body .site-footer, body .projects, body .archive-opening, body .project-detail .
 .site-footer .footer-brand img {display:block;width:100%;height:auto;filter:brightness(0) invert(1)}
 .site-footer .footer-bottom {font-size:clamp(12px,.93vw,15px);align-items:center}
 .site-footer a:focus-visible,.site-footer button:focus-visible {outline:2px solid #e0d7c0;outline-offset:5px}
-#brand-name {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,4.5vw,92px)}
-#brand-name .name-signature {display:block;width:100%;height:auto}
-#brand-name .name-copy {min-width:0;word-break:keep-all;overflow-wrap:anywhere}
-#brand-name .name-copy p:not(.eyebrow) {font-size:clamp(16px,1.22vw,18px);line-height:1.8}
-#brand-name .name-copy h2 {font-size:clamp(1.8rem,4.2vw,4.2rem)}
-#brand-name .name-copy .eyebrow {margin-bottom:.65rem}
+/* The signature is centred within the band opened up by the moving photograph. */
+.opening {
+  background:var(--navy-deep);
+  --band-remain:calc((1 - var(--progress)) * (1 - var(--progress)));
+}
+@media(min-height:541px) and (prefers-reduced-motion:no-preference) {
+  .opening .hero-end {display:flex;flex-direction:column;justify-content:center}
+  .opening .hero-image {
+    clip-path:inset(calc(var(--progress)*14%) calc(var(--progress)*24%) calc(24% * (1 - var(--band-remain))));
+  }
+  @media(max-width:760px) {
+    .opening .hero-image {
+      clip-path:inset(calc(var(--progress)*15%) calc(var(--progress)*12%) calc(27% * (1 - var(--band-remain))));
+    }
+  }
+}
+.opening .hero-end {
+  bottom:0;height:24%;
+  opacity:clamp(0,calc((var(--progress) - .65)/.31),1);
+  transform:translateY(calc(100% * var(--band-remain)));
+}
+.opening .hero-end p {margin:0 0 clamp(4px,1svh,12px);color:var(--gold-light);font-size:clamp(13px,1.15vw,17px);line-height:1.5}
+.opening .hero-end img {
+  width:min(72vw,56svh,650px);height:auto;margin-inline:auto;
+  filter:brightness(0) invert(1);
+}
+@media(max-width:760px) {
+  .opening .hero-end {height:27%}
+  .opening .hero-end img {width:min(82vw,58svh)}
+}
+@media(max-height:540px) {
+  .opening .hero-end {display:none}
+  .opening .hero-image {clip-path:none}
+}
 @media(max-width:830px){
-  #brand-name {grid-template-columns:minmax(0,1fr)}
-  #brand-name .name-art {margin:4px auto 0;width:min(100%,555px)}
   .site-footer .footer-brand {width:100%}
   .site-footer .footer-top p br {display:initial}
   .site-footer .footer-top p {font-size:clamp(17px,3.5vw,22px)}
 }
-@media print { .name-signature .ink > * {mask:none!important} }
 
+/* The preceding chapter sets up the centred name without a half-empty column. */
+#philosophy .eyebrow {margin:0 0 .8rem;font-size:12px;line-height:1.6}
+#philosophy h2 {
+  word-break:keep-all;text-wrap:balance;letter-spacing:-.05em;
+  font-size:clamp(24px,7.7vw,46px);line-height:1.4;margin:0 0 1.5rem;
+}
+#philosophy .philosophy-copy p {
+  font-size:clamp(16px,1.22vw,18px);line-height:1.82;margin:0;
+  word-break:keep-all;text-wrap:pretty;max-width:none;
+}
+#philosophy .philosophy-copy p+p {margin-top:.65em}
+@media(min-width:920px){
+  #philosophy {display:grid;grid-template-columns:minmax(0, .88fr) minmax(0,1.12fr);gap:5vw;align-items:start}
+  #philosophy h2 {font-size:clamp(31px,3.35vw,56px);margin:0}
+  #philosophy .philosophy-copy {padding-top:1.9rem}
+}
+@media(min-width:601px) and (max-width:919px) {
+  #philosophy h2 {font-size:clamp(32px,5vw,43px)}
+}
+
+/* A full-width pause between the philosophy and the five stages of making. */
+#brand-name {
+  --name-width:min(52%,830px);
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(66px,7.45vw,126px) 0;
+  background:var(--navy-deep);
+  text-align:center; color:white;
+}
+#brand-name::before,#brand-name::after {
+  content:"";position:absolute;pointer-events:none;z-index:-1;
+}
+#brand-name::before {
+  inset:-8% 0;background:url("/ganghwa-hwamunseok/assets/BR005-A006.webp") center 55%/cover no-repeat;
+  filter:grayscale(1);mix-blend-mode:luminosity;opacity:.42;
+  transform:translateY(var(--name-photo-offset,0%));
+}
+#brand-name::after {
+  inset:0;background:linear-gradient(180deg,rgba(23,26,69,.40),rgba(23,26,69,.50) 50%,rgba(23,26,69,.7));
+}
+#brand-name .name-art {width:var(--name-width);margin:clamp(32px,4vw,66px) auto}
+#brand-name .name-signature {width:100%;display:block;height:auto}
+#brand-name .eyebrow {
+  font:400 clamp(12px,1vw,15px)/1.5 Arial,sans-serif;
+  letter-spacing:.19em;color:#e9d8ab;margin:0 auto;max-width:none;
+}
+#brand-name h2 {
+  font-size:clamp(31px,3.65vw,60px);font-weight:400;word-break:keep-all;
+  letter-spacing:-.055em;line-height:1.35;margin:.7rem auto 0;color:white;
+}
+#brand-name .name-copy span {white-space:nowrap}
+#brand-name .name-copy {padding:0 var(--pad);margin:auto;word-break:keep-all}
+#brand-name .name-copy p {
+  max-width:none;text-wrap:balance;margin:0 auto;font-size:clamp(16px,1.26vw,19px);
+  line-height:1.9; color:#f7f6f3;
+}
+@media(max-width:830px){
+  #brand-name {--name-width:67%;padding-block:clamp(60px,10vw,84px)}
+  #brand-name .name-copy p {max-width:29em}
+  #brand-name .name-copy p+p {margin-top:8px}
+}
+@media(max-width:600px) {
+  #brand-name {--name-width:82%}
+  #brand-name .name-art {margin-block:36px}
+  #brand-name .eyebrow {letter-spacing:.125em}
+  #brand-name .name-copy p {max-width:22em;line-height:1.8}
+}
+@media print {
+  #brand-name {print-color-adjust:exact;break-inside:avoid}
+  .name-signature .ink > * {mask:none!important}
+}
 /* Stage photographs fill the frame. Product and document plates follow the source proportions. */
 #prepare .process-grid img {aspect-ratio:4/3}
 #prepare img[src$="prep-17-dye-2.webp"] {object-position:50% 32%}
